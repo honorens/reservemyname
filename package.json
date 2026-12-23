@@ -1,0 +1,41 @@
+{
+  "name": "reservemyname",
+  "version": "0.1.0",
+  "description": "Reserve an npm package name with one command",
+  "type": "module",
+  "bin": {
+    "reservemyname": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "assets",
+    "tutorial.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-tutorial.js",
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/honorens/reservemyname.git"
+  },
+  "homepage": "https://github.com/honorens/reservemyname#readme",
+  "bugs": "https://github.com/honorens/reservemyname/issues",
+  "keywords": [
+    "npm",
+    "package",
+    "name",
+    "reserve",
+    "cli",
+    "reservemyname"
+  ],
+  "license": "MIT"
+}
