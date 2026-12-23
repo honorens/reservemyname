@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import http from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -13,8 +22,8 @@ const home = mkdtempSync(join(tmpdir(), 'rmn-test-'))
 after(() => rmSync(home, { recursive: true, force: true }))
 
 /** A local registry that runs the real npm client through the web approval flow. */
-async function startRegistry({ taken = false, twoFactor = true, approve = true, publishError, staged = false } = {}) {
-  const state = { published: null, polls: 0, puts: 0, reads: 0 }
+async function startRegistry({ taken = false, twoFactor = true, approve = true, publishError, staged = false, owner = 'gus', trustStatus = 201 } = {}) {
+  const state = { published: null, polls: 0, puts: 0, reads: 0, trust: null }
   const server = http.createServer(async (req, res) => {
     const send = (status, body, headers = {}) => {
       res.writeHead(status, { 'content-type': 'application/json', ...headers })
@@ -33,13 +42,21 @@ async function startRegistry({ taken = false, twoFactor = true, approve = true, 
       if (state.polls === 1) return send(202, {}, { 'retry-after': '1' })
       return approve ? send(200, { token: 'one-time' }) : send(403, { error: 'Request denied' })
     }
+    const needsApproval = twoFactor && req.headers['npm-otp'] !== 'one-time'
+    const askApproval = () => {
+      const urls = { authUrl: `${state.url}auth/cli/1`, doneUrl: `${state.url}-/v1/done` }
+      return send(401, urls, { 'www-authenticate': 'OTP' })
+    }
+    if (req.method === 'POST' && req.url.endsWith('/trust')) {
+      if (needsApproval) return askApproval()
+      if (trustStatus !== 201) return send(trustStatus, { error: 'Trust error' })
+      state.trust = { url: req.url, body: JSON.parse(Buffer.concat(chunks)) }
+      return send(201, state.trust.body)
+    }
     if (req.method === 'PUT') {
       state.puts++
       if (publishError) return send(403, { error: publishError })
-      if (twoFactor && req.headers['npm-otp'] !== 'one-time') {
-        const urls = { authUrl: `${state.url}auth/cli/1`, doneUrl: `${state.url}-/v1/done` }
-        return send(401, urls, { 'www-authenticate': 'OTP' })
-      }
+      if (needsApproval) return askApproval()
       state.published = JSON.parse(Buffer.concat(chunks))
       return send(staged ? 202 : 201, { ok: true })
     }
@@ -56,6 +73,7 @@ async function startRegistry({ taken = false, twoFactor = true, approve = true, 
         'dist-tags': { latest: '1.2.3' },
         versions: { '1.2.3': {} },
         description: 'Say my name',
+        maintainers: [{ name: owner }],
       })
     }
     send(404, { error: 'Not found' })
@@ -87,7 +105,8 @@ async function run(t, args, options = {}) {
     TMPDIR: temp,
     TEMP: temp,
   })
-  const child = spawn(process.execPath, [CLI, ...args], { env, stdio: ['ignore', 'pipe', 'pipe'] })
+  const cwd = options.cwd ?? temp
+  const child = spawn(process.execPath, [CLI, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
   let output = ''
   child.stdout.on('data', (chunk) => (output += chunk))
   child.stderr.on('data', (chunk) => (output += chunk))
@@ -160,7 +179,7 @@ test('publishes directly when npm needs no approval', async (t) => {
 test('reports a declined approval', async (t) => {
   const { code, output, registry } = await run(t, ['heisenberg'], { approve: false })
   assert.equal(code, 1)
-  assert.match(output, /not approved[\s\S]*Request denied/)
+  assert.match(output, /did not get your approval[\s\S]*Request denied/)
   assert.equal(registry.published, null)
 })
 
@@ -196,5 +215,103 @@ test('rejects bad arguments', async (t) => {
   for (const args of [['Bad Name'], ['two', 'names'], ['--nope'], []]) {
     const { code } = await run(t, args)
     assert.equal(code, 1, args.join(' '))
+  }
+})
+
+const TRUST = [
+  {
+    type: 'github',
+    claims: { repository: 'walter/heisenberg', workflow_ref: { file: 'release.yml' } },
+    permissions: ['createPackage'],
+  },
+]
+const TRUST_ARGS = ['--repo', 'walter/heisenberg', '--file', 'release.yml']
+
+function createRepository() {
+  const cwd = realpathSync(mkdtempSync(join(home, 'repo-')))
+  execFileSync('git', ['init', '-q'], { cwd })
+  execFileSync('git', ['remote', 'add', 'origin', 'git@github.com:Walter/heisenberg.git'], { cwd })
+  return cwd
+}
+
+test('reserves a name and adds the trusted publisher', async (t) => {
+  const { code, output, registry } = await run(t, ['heisenberg', ...TRUST_ARGS])
+  assert.equal(code, 0, output)
+  assert.equal(registry.published.name, 'heisenberg')
+  assert.equal(registry.trust.url, '/-/package/heisenberg/trust')
+  assert.deepEqual(registry.trust.body, TRUST)
+  assert.match(output, /Trusted Publisher added/)
+})
+
+test('only sets up publishing when the package is already yours', async (t) => {
+  const cwd = createRepository()
+  const { code, output, registry } = await run(t, ['heisenberg', '--file', 'release.yml', '--yes'], {
+    taken: true,
+    owner: 'walter',
+    cwd,
+  })
+  assert.equal(code, 0, output)
+  assert.equal(registry.puts, 0)
+  assert.equal(registry.trust.body[0].claims.repository, 'Walter/heisenberg')
+  assert.match(output, /already yours/)
+  assert.match(output, /Add a package\.json/)
+  assert.match(readFileSync(join(cwd, '.github/workflows/release.yml'), 'utf8'), /id-token: write/)
+})
+
+test('never replaces a workflow, and needs consent to create one', async (t) => {
+  const cwd = createRepository()
+  const options = { taken: true, owner: 'walter', twoFactor: false, cwd }
+  const file = join(cwd, '.github/workflows/release.yml')
+
+  const first = await run(t, ['heisenberg', ...TRUST_ARGS], options)
+  assert.equal(first.code, 0, first.output)
+  assert.equal(existsSync(file), false)
+
+  mkdirSync(join(cwd, '.github/workflows'), { recursive: true })
+  writeFileSync(file, 'mine')
+  const second = await run(t, ['heisenberg', ...TRUST_ARGS, '--yes'], options)
+  assert.match(second.output, /already exists, it was not changed/)
+  assert.equal(readFileSync(file, 'utf8'), 'mine')
+})
+
+test('does not create a workflow in another repository', async (t) => {
+  const cwd = createRepository()
+  const args = ['heisenberg', '--repo', 'walter/other', '--yes']
+  const { code } = await run(t, args, { taken: true, owner: 'walter', twoFactor: false, cwd })
+  assert.equal(code, 0)
+  assert.equal(existsSync(join(cwd, '.github')), false)
+})
+
+test('shows the manual setup when npm refuses the trusted publisher', async (t) => {
+  for (const [trustStatus, message] of [
+    [409, /already has a Trusted Publisher/],
+    [500, /was not added/],
+  ]) {
+    const { code, output } = await run(t, ['heisenberg', ...TRUST_ARGS], { twoFactor: false, trustStatus })
+    assert.equal(code, 1)
+    assert.match(output, /heisenberg is reserved/)
+    assert.match(output, message)
+    assert.match(output, /package\/heisenberg\/access[\s\S]*walter[\s\S]*release\.yml/)
+  }
+})
+
+test('checks several names without an account', async (t) => {
+  const free = await run(t, ['--check', 'foo', 'bar'], { loggedIn: false })
+  assert.equal(free.code, 0, free.output)
+  assert.match(free.output, /2 of 2 available/)
+  assert.equal(free.registry.puts, 0)
+
+  const taken = await run(t, ['--check', 'foo', 'Bad'], { taken: true })
+  assert.equal(taken.code, 1)
+  assert.match(taken.output, /foo {2}taken {6}v1\.2\.3 - Say my name/)
+  assert.match(taken.output, /Bad {2}invalid/)
+})
+
+test('rejects bad options', async (t) => {
+  const cases = [['--check'], ['a', '--repo', 'nope'], ['a', '--repo'], ['a', '--file', '../x.yml']]
+  for (const args of cases) {
+    const { code, registry } = await run(t, args)
+    assert.equal(code, 1, args.join(' '))
+    assert.equal(registry.puts, 0)
   }
 })

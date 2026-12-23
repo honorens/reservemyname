@@ -16,7 +16,7 @@ npx -y reservemyname
 
 ## How it works
 
-1. Checks that the name is free on npm.
+1. Checks that the name is free on npm. If it is not, asks for another one.
 2. Checks your npm account, and shows a login link if you need it.
 3. Publishes a minimal `0.0.0` package: `package.json`, `README.md` and `tutorial.svg`.
 4. If npm asks for approval, shows you the link and waits. Nothing is published until you approve.
@@ -25,19 +25,33 @@ npm checks the first publish of a new name. Until it is released, which can take
 
 ## Publish from GitHub Actions
 
-Open `https://www.npmjs.com/package/<name>/access` and add a Trusted Publisher:
+After the reservation, the command offers to connect your GitHub repository:
 
-| Field | Value |
-| --- | --- |
-| Publisher | GitHub Actions |
-| Organization or user | your GitHub user |
-| Repository | your GitHub repository |
-| Workflow filename | `publish.yml` |
-| Allowed actions | Allow `npm publish` |
+1. Asks for the repository and the workflow filename.
+2. Adds a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers) on npm, so you need no npm token.
+3. If you run it inside that repository, offers to create the workflow. An existing file is never changed.
 
-Then add the workflow to your repository. You can start from [this one](https://github.com/honorens/reservemyname/blob/main/.github/workflows/publish.yml). It needs no npm token.
+Is the package already yours? Run the same command, and only this setup starts.
 
-The package is always public and always goes to the npm registry. Requires Node.js 20 or newer.
+To answer in advance:
+
+```bash
+npx -y reservemyname heisenberg --repo walter/heisenberg --file publish.yml
+```
+
+Add `--yes` to accept every default and create the workflow without a question. You still approve each change on npm.
+
+You can also add the Trusted Publisher by hand at `https://www.npmjs.com/package/<name>/access`, and start from [this workflow](https://github.com/honorens/reservemyname/blob/main/.github/workflows/publish.yml).
+
+## Check names
+
+See which names are free without publishing anything:
+
+```bash
+npx -y reservemyname --check heisenberg walter jesse
+```
+
+The exit code is `0` only if all of them are free. npm can still refuse a name that is too similar to another package.
 
 ## License
 
