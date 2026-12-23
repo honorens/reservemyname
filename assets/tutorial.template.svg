@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-43 -81 1920 2460" role="img" aria-labelledby="title desc">
   <title id="title">Reserve My Name</title>
-  <desc id="desc">Reserve an npm package name with: npx -y reservemyname {{name}}. Then add a Trusted Publisher at npmjs.com/package/{{name}}/access: GitHub Actions, your GitHub user, your repository, publish.yml, allow npm publish.</desc>
+  <desc id="desc">Reserve an npm package name with: npx reservemyname {{name}}. Then add a Trusted Publisher at npmjs.com/package/{{name}}/access: GitHub Actions, your GitHub user, your repository, publish.yml, allow npm publish.</desc>
   <!--
     Self-contained: no scripts, no external fonts, transparent background.
     The un-animated state is the finished artwork, so static renderers and

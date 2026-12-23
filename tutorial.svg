@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-43 -81 1920 2460" role="img" aria-labelledby="title desc">
   <title id="title">Reserve My Name</title>
-  <desc id="desc">Reserve an npm package name with: npx -y reservemyname heisenberg. Then add a Trusted Publisher at npmjs.com/package/heisenberg/access: GitHub Actions, your GitHub user, your repository, publish.yml, allow npm publish.</desc>
+  <desc id="desc">Reserve an npm package name with: npx reservemyname heisenberg. Then add a Trusted Publisher at npmjs.com/package/heisenberg/access: GitHub Actions, your GitHub user, your repository, publish.yml, allow npm publish.</desc>
   <!--
     Self-contained: no scripts, no external fonts, transparent background.
     The un-animated state is the finished artwork, so static renderers and
@@ -51,8 +51,8 @@
 
       /* Intro: the command is typed, and entering it reserves the name */
       .terminal     { transform-box: fill-box; transform-origin: 50% 50%; animation: rise .6s 3.2s cubic-bezier(.2,1.2,.4,1) backwards; }
-      .cover-all    { transform-origin: 1425.6px 0; animation: uncover 1.68s 3.9s steps(31) backwards; }
-      .caret-intro  { animation: type-all 1.68s 3.9s steps(31) backwards; }
+      .cover-all    { transform-origin: 1296px 0; animation: uncover 1.68s 3.9s steps(28) backwards; }
+      .caret-intro  { animation: type-all 1.68s 3.9s steps(28) backwards; }
 
       /* Idle loop: hat tip, lens glint, then the name is retyped and reserved.
          The npm page opens after the check mark and is filled in as the loop starts. */
@@ -64,7 +64,7 @@
       .t-na .glow   { animation-delay: 5.95s, calc(var(--idle-start) + .15s); }
       .tile-idle    { transform-box: fill-box; transform-origin: 50% 50%; animation: bump .5s 5.8s ease-out, bump-idle var(--idle) var(--idle-start) infinite; }
       .t-na .tile-idle { animation-delay: 5.95s, calc(var(--idle-start) + .15s); }
-      .cover-name   { transform-origin: 1425.6px 0; animation: retype-cover var(--idle) var(--idle-start) infinite; }
+      .cover-name   { transform-origin: 1296px 0; animation: retype-cover var(--idle) var(--idle-start) infinite; }
       .caret-idle   { animation: retype-caret var(--idle) var(--idle-start) infinite; }
       .caret        { animation: blink 1s 5.6s infinite; }
       .window       { animation: rise .6s 6.3s cubic-bezier(.2,1.2,.4,1) backwards; }
@@ -110,7 +110,7 @@
     }
     @keyframes rise { from { transform: translateY(90px); opacity: 0; } }
     @keyframes uncover  { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(0); opacity: 1; } }
-    @keyframes type-all { from { transform: translateX(-1339.2px); } }
+    @keyframes type-all { from { transform: translateX(-1209.6px); } }
     @keyframes blink    { 0%, 55% { opacity: 1; } 56%, 99% { opacity: 0; } }
     @keyframes flash    { 30%, 60% { opacity: 1; } }
     @keyframes bump     { 35% { transform: scale(1.08); } 70% { transform: scale(.98); } }
@@ -178,13 +178,12 @@
     <path id="mono-6e" d="M77 0V-550H199V-445H233L199 -416Q199 -484 239 -522Q278 -560 347 -560Q428 -560 477 -506Q525 -452 525 -361V0H400V-348Q400 -398 374 -425Q348 -452 301 -452Q255 -452 228 -424Q202 -396 202 -344V0Z"/>
     <path id="mono-70" d="M77 180V-550H199V-445H227L199 -416Q199 -483 239 -522Q279 -560 347 -560Q430 -560 480 -503Q530 -446 530 -350V-201Q530 -137 507 -89Q485 -42 444 -16Q403 10 347 10Q279 10 239 -28Q199 -67 199 -134L227 -105H198L202 26V180ZM303 -98Q351 -98 378 -126Q405 -154 405 -206V-344Q405 -396 378 -424Q351 -452 303 -452Q256 -452 229 -423Q202 -395 202 -344V-206Q202 -155 229 -127Q256 -98 303 -98Z"/>
     <path id="mono-78" d="M36 0 228 -284 49 -550H190L275 -415Q283 -403 290 -388Q296 -373 300 -364Q304 -373 311 -388Q318 -403 325 -415L411 -550H552L373 -284L564 0H422L327 -151Q319 -164 312 -179Q305 -194 300 -203Q296 -194 289 -179Q282 -164 274 -151L177 0Z"/>
-    <path id="mono-2d" d="M140 -272V-388H460V-272Z"/>
-    <path id="mono-79" d="M166 180 243 -30 38 -550H175L277 -269Q285 -246 293 -213Q301 -181 305 -160Q310 -181 318 -213Q326 -246 334 -269L430 -550H562L297 180Z"/>
     <path id="mono-72" d="M94 0V-550H212V-445H243L206 -381Q206 -470 246 -515Q286 -560 364 -560Q453 -560 504 -505Q555 -450 555 -353V-313H424V-344Q424 -397 397 -426Q369 -455 321 -455Q272 -455 246 -426Q219 -397 219 -344V0Z"/>
     <path id="mono-65" d="M301 10Q231 10 179 -17Q127 -44 99 -92Q70 -141 70 -206V-344Q70 -409 99 -458Q127 -506 179 -533Q231 -560 301 -560Q370 -560 422 -533Q473 -506 501 -458Q530 -409 530 -344V-245H191V-206Q191 -148 219 -119Q247 -89 302 -89Q344 -89 370 -104Q396 -118 403 -146H526Q512 -75 450 -33Q389 10 301 10ZM409 -315V-345Q409 -402 382 -432Q355 -463 301 -463Q247 -463 219 -432Q191 -401 191 -344V-323L418 -325Z"/>
     <path id="mono-73" d="M279 9Q216 9 169 -11Q122 -31 96 -66Q69 -102 67 -150H192Q194 -124 218 -108Q241 -92 279 -92H323Q369 -92 392 -110Q415 -128 415 -159Q415 -188 395 -204Q374 -221 331 -226L263 -236Q169 -249 125 -286Q81 -323 81 -397Q81 -474 133 -517Q185 -559 286 -559H324Q416 -559 471 -518Q526 -477 530 -408H405Q402 -430 381 -444Q359 -458 324 -458H286Q243 -458 223 -442Q204 -427 204 -397Q204 -369 221 -356Q238 -342 276 -336L347 -326Q445 -312 491 -274Q538 -235 538 -160Q538 -80 483 -35Q429 9 323 9Z"/>
     <path id="mono-76" d="M220 0 39 -550H167L272 -216Q281 -186 290 -154Q298 -122 302 -103Q307 -122 315 -154Q323 -186 331 -215L434 -550H561L381 0Z"/>
     <path id="mono-6d" d="M52 0V-550H154V-476H175L158 -458Q158 -504 184 -532Q210 -560 251 -560Q295 -560 320 -524Q344 -488 344 -427L322 -476H356L343 -458Q343 -504 369 -532Q395 -560 438 -560Q489 -560 519 -522Q549 -484 549 -419V0H439V-414Q439 -441 427 -456Q415 -472 392 -472Q370 -472 358 -457Q345 -442 345 -414V0H255V-414Q255 -442 243 -457Q231 -472 208 -472Q185 -472 174 -457Q162 -442 162 -414V0Z"/>
+    <path id="mono-79" d="M166 180 243 -30 38 -550H175L277 -269Q285 -246 293 -213Q301 -181 305 -160Q310 -181 318 -213Q326 -246 334 -269L430 -550H562L297 180Z"/>
     <path id="mono-61" d="M239 10Q154 10 105 -35Q56 -80 56 -156Q56 -237 110 -281Q164 -325 263 -325H400V-372Q400 -412 374 -434Q348 -457 303 -457Q262 -457 235 -439Q208 -421 203 -390H81Q90 -468 151 -514Q212 -560 307 -560Q408 -560 466 -510Q525 -459 525 -373V0H404V-96H384L404 -123Q404 -62 359 -26Q314 10 239 10ZM280 -84Q333 -84 367 -111Q400 -138 400 -181V-248H265Q227 -248 204 -226Q181 -204 181 -168Q181 -129 207 -106Q234 -84 280 -84Z"/>
     <path id="mono-68" d="M77 0V-730H202V-550L199 -445H233L199 -416Q199 -484 239 -522Q278 -560 347 -560Q428 -560 477 -506Q525 -452 525 -361V0H400V-348Q400 -398 374 -425Q348 -452 301 -452Q255 -452 228 -424Q202 -396 202 -344V0Z"/>
     <path id="mono-69" d="M76 0V-114H268V-437H101V-550H388V-114H558V0ZM318 -642Q280 -642 258 -661Q236 -681 236 -714Q236 -747 258 -767Q280 -786 318 -786Q356 -786 378 -767Q400 -747 400 -714Q400 -681 378 -661Q356 -642 318 -642Z"/>
@@ -262,6 +261,7 @@
     <path id="mono-75" d="M300 10Q195 10 135 -49Q75 -107 75 -208V-550H200V-209Q200 -156 226 -127Q252 -99 300 -99Q347 -99 373 -127Q400 -156 400 -209V-550H525V-208Q525 -107 464 -48Q403 10 300 10Z"/>
     <path id="mono-6c" d="M384 0Q330 0 289 -22Q249 -44 226 -85Q203 -125 203 -178V-617H27V-730H328V-178Q328 -148 346 -131Q363 -113 393 -113H559V0Z"/>
     <path id="mono-74" d="M360 0Q281 0 237 -44Q192 -88 192 -165V-437H43V-550H192V-705H318V-550H529V-437H318V-165Q318 -113 369 -113H519V0Z"/>
+    <path id="mono-2d" d="M140 -272V-388H460V-272Z"/>
     <path id="sans-52" d="M90 0V-656H295Q362 -656 414 -639Q466 -621 495 -581Q525 -540 525 -472Q525 -406 495 -363Q466 -320 414 -299Q362 -277 295 -277H173V0ZM173 -345H283Q360 -345 401 -377Q442 -408 442 -472Q442 -536 401 -562Q360 -589 283 -589H173ZM450 0 279 -300 344 -344 544 0Z"/>
     <path id="sans-64" d="M248 12Q156 12 102 -55Q47 -121 47 -242Q47 -321 77 -378Q106 -436 154 -467Q202 -498 258 -498Q301 -498 332 -483Q362 -469 394 -442L390 -525V-712H473V0H405L398 -57H395Q367 -29 329 -9Q291 12 248 12ZM266 -57Q300 -57 330 -74Q360 -91 390 -124V-378Q360 -406 331 -418Q302 -429 272 -429Q233 -429 202 -406Q170 -382 151 -341Q132 -299 132 -243Q132 -156 167 -107Q202 -57 266 -57Z"/>
     <clipPath id="lens"><use href="#glasses"/></clipPath>
@@ -311,13 +311,13 @@
 
   <g class="terminal" aria-hidden="true">
     <rect class="bar" x="32" y="930" width="1770" height="170" rx="36"/>
-    <g transform="translate(86 1036.6) scale(0.9091)">
+    <g transform="translate(86 1039) scale(1)">
       <g class="prompt" transform="translate(0 0) scale(0.072)"><use href="#mono-24"/></g>
-      <g class="cmd" transform="translate(86.4 0) scale(0.072)"><use href="#mono-6e"/><use href="#mono-70" x="600"/><use href="#mono-78" x="1200"/><use href="#mono-2d" x="2400"/><use href="#mono-79" x="3000"/><use href="#mono-72" x="4200"/><use href="#mono-65" x="4800"/><use href="#mono-73" x="5400"/><use href="#mono-65" x="6000"/><use href="#mono-72" x="6600"/><use href="#mono-76" x="7200"/><use href="#mono-65" x="7800"/><use href="#mono-6d" x="8400"/><use href="#mono-79" x="9000"/><use href="#mono-6e" x="9600"/><use href="#mono-61" x="10200"/><use href="#mono-6d" x="10800"/><use href="#mono-65" x="11400"/></g>
-      <g class="name" transform="translate(993.6 0) scale(0.072)"><use href="#mono-68"/><use href="#mono-65" x="600"/><use href="#mono-69" x="1200"/><use href="#mono-73" x="1800"/><use href="#mono-65" x="2400"/><use href="#mono-6e" x="3000"/><use href="#mono-62" x="3600"/><use href="#mono-65" x="4200"/><use href="#mono-72" x="4800"/><use href="#mono-67" x="5400"/></g>
-      <rect class="cover cover-name" x="993.6" y="-70" width="432" height="100"/>
-      <rect class="cover cover-all" x="86.4" y="-70" width="1339.2" height="100"/>
-      <g class="caret-intro"><g class="caret-idle"><rect class="caret" x="1430.6" y="-58" width="22" height="72" rx="3"/></g></g>
+      <g class="cmd" transform="translate(86.4 0) scale(0.072)"><use href="#mono-6e"/><use href="#mono-70" x="600"/><use href="#mono-78" x="1200"/><use href="#mono-72" x="2400"/><use href="#mono-65" x="3000"/><use href="#mono-73" x="3600"/><use href="#mono-65" x="4200"/><use href="#mono-72" x="4800"/><use href="#mono-76" x="5400"/><use href="#mono-65" x="6000"/><use href="#mono-6d" x="6600"/><use href="#mono-79" x="7200"/><use href="#mono-6e" x="7800"/><use href="#mono-61" x="8400"/><use href="#mono-6d" x="9000"/><use href="#mono-65" x="9600"/></g>
+      <g class="name" transform="translate(864 0) scale(0.072)"><use href="#mono-68"/><use href="#mono-65" x="600"/><use href="#mono-69" x="1200"/><use href="#mono-73" x="1800"/><use href="#mono-65" x="2400"/><use href="#mono-6e" x="3000"/><use href="#mono-62" x="3600"/><use href="#mono-65" x="4200"/><use href="#mono-72" x="4800"/><use href="#mono-67" x="5400"/></g>
+      <rect class="cover cover-name" x="864" y="-70" width="432" height="100"/>
+      <rect class="cover cover-all" x="86.4" y="-70" width="1209.6" height="100"/>
+      <g class="caret-intro"><g class="caret-idle"><rect class="caret" x="1301" y="-58" width="22" height="72" rx="3"/></g></g>
     </g>
     <g class="badge">
       <rect x="1440" y="966" width="326" height="98" rx="49"/>
