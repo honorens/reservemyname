@@ -5,19 +5,19 @@
 Reserve an npm package name with one command.
 
 ```bash
-npx reservemyname heisenberg
+npx -y reservemyname heisenberg
 ```
 
 Or run it without a name, and it will ask for one:
 
 ```bash
-npx reservemyname
+npx -y reservemyname
 ```
 
 ## How it works
 
 1. Checks that the name is free on npm.
-2. Checks your npm account, and starts `npm login` if you need it.
+2. Checks your npm account, and shows a login link if you need it.
 3. Publishes a minimal `0.0.0` package: `package.json`, `README.md` and `tutorial.svg`.
 4. If npm asks for approval, shows you the link and waits. Nothing is published until you approve.
 

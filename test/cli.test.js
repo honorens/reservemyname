@@ -48,6 +48,9 @@ async function startRegistry({ taken = false, twoFactor = true, approve = true, 
       const released = !staged || state.reads++ > 0
       return send(200, { versions: { '0.0.0-stage': {}, ...(released && { '0.0.0': {} }) } })
     }
+    if (req.url === '/-/v1/login') {
+      return send(200, { loginUrl: `${state.url}login/cli/1`, doneUrl: `${state.url}-/v1/done` })
+    }
     if (taken) {
       return send(200, {
         'dist-tags': { latest: '1.2.3' },
@@ -112,7 +115,7 @@ test('publishes the placeholder after browser approval', async (t) => {
   assert.equal(code, 0, output)
   assert.match(output, /Logged in as walter/)
   assert.ok(output.includes(`${registry.url}auth/cli/1`), 'shows the approval link')
-  assert.match(output, /heisenberg is reserved/)
+  assert.match(output, /heisenberg is reserved\n.*package\/heisenberg\/v\/0\.0\.0/)
   assert.equal(registry.puts, 2)
 
   const files = tarFiles(registry.published)
@@ -162,9 +165,17 @@ test('reports a declined approval', async (t) => {
 })
 
 test('reports a publish error from npm', async (t) => {
-  const { code, output } = await run(t, ['heisenberg'], { publishError: 'Name too similar' })
+  const { code, output } = await run(t, ['heisenberg'], { publishError: 'Policy says no' })
   assert.equal(code, 1)
-  assert.match(output, /heisenberg was not reserved[\s\S]*Name too similar/)
+  assert.match(output, /heisenberg was not reserved\n\s+Policy says no\n\n$/)
+})
+
+test('explains when npm finds the name too similar', async (t) => {
+  const publishError =
+    "Package name too similar to existing packages resend,esm; try renaming your package to '@me/resmn' and publishing with 'npm publish --access=public' instead"
+  const { code, output } = await run(t, ['resmn'], { publishError })
+  assert.equal(code, 1)
+  assert.match(output, /✖ resmn is too similar to existing packages\n {3}• resend\n {3}• esm\n\n$/)
 })
 
 test('stops when the name is taken', async (t) => {
