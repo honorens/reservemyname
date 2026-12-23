@@ -9,7 +9,7 @@
     (all SIL Open Font License).
   -->
   <style>
-    svg { --accent: #1f8a4c; --idle: 30s; --idle-start: 7.2s; }
+    svg { --accent: #1f8a4c; --idle: 21s; --idle-start: 7.2s; }
     .ink { fill: #000; stroke: #fff; stroke-width: 12; stroke-linejoin: round; paint-order: stroke; }
     .edge { fill: none; stroke: #000; stroke-opacity: .1; stroke-width: 18; stroke-linejoin: round; }
     .letter .ink { stroke-width: 6; }
@@ -55,7 +55,7 @@
       .caret-intro  { animation: type-all 1.68s 3.9s steps(28) backwards; }
 
       /* Idle loop: hat tip, lens glint, then the name is retyped and reserved.
-         The form below is filled in at the start of each loop. */
+         The npm page opens after the check mark and is filled in as the loop starts. */
       .hat-idle     { transform-origin: 640px 400px; animation: hat-tip var(--idle) var(--idle-start) infinite; }
       .glasses-idle { animation: glance var(--idle) var(--idle-start) infinite; }
       .goatee-idle  { transform-origin: 452px 742px; animation: smirk var(--idle) var(--idle-start) infinite; }
@@ -67,7 +67,9 @@
       .cover-name   { transform-origin: 1296px 0; animation: retype-cover var(--idle) var(--idle-start) infinite; }
       .caret-idle   { animation: retype-caret var(--idle) var(--idle-start) infinite; }
       .caret        { animation: blink 1s 5.6s infinite; }
-      .window       { animation: rise .6s 3.4s cubic-bezier(.2,1.2,.4,1) backwards; }
+      .window       { animation: rise .6s 6.3s cubic-bezier(.2,1.2,.4,1) backwards; }
+      .window-idle  { animation: window-idle var(--idle) var(--idle-start) infinite; }
+      .focus        { animation: focus var(--idle) var(--idle-start) infinite; }
       .value        { animation: value var(--idle) calc(var(--idle-start) + var(--at)) infinite backwards; }
       .empty        { animation: blank var(--idle) calc(var(--idle-start) + var(--at)) infinite backwards; }
       .click        { transform-box: fill-box; transform-origin: 50% 50%; animation: click var(--idle) calc(var(--idle-start) + var(--at)) infinite; }
@@ -93,18 +95,18 @@
 
     /* Idle loop */
     @keyframes hat-tip {
-      0%, 46.667%, 54%, 100% { transform: none; animation-timing-function: cubic-bezier(.5,0,.2,1); }
-      49%, 51%  { transform: translateY(-14px) rotate(9deg); animation-timing-function: cubic-bezier(.5,0,.3,1); }
-      53%         { transform: translateY(3px); }
+      0%, 66.667%, 77.143%, 100% { transform: none; animation-timing-function: cubic-bezier(.5,0,.2,1); }
+      70%, 72.857%  { transform: translateY(-14px) rotate(9deg); animation-timing-function: cubic-bezier(.5,0,.3,1); }
+      75.714%         { transform: translateY(3px); }
     }
-    @keyframes glance { 0%, 46.667%, 54%, 100% { transform: none; } 49%, 51% { transform: translateY(10px); } }
-    @keyframes smirk  { 0%, 46.667%, 54%, 100% { transform: none; } 49%, 51% { transform: rotate(-3deg) scale(1.03); } }
+    @keyframes glance { 0%, 66.667%, 77.143%, 100% { transform: none; } 70%, 72.857% { transform: translateY(10px); } }
+    @keyframes smirk  { 0%, 66.667%, 77.143%, 100% { transform: none; } 70%, 72.857% { transform: rotate(-3deg) scale(1.03); } }
     @keyframes shine  { from { transform: translateX(0); opacity: .9; } to { transform: translateX(640px); opacity: .9; } }
     @keyframes shine-idle {
-      0%, 54.3%   { transform: translateX(0); opacity: 0; }
-      54.333%        { transform: translateX(0); opacity: .9; animation-timing-function: ease-in-out; }
-      57.333%        { transform: translateX(640px); opacity: .9; }
-      57.367%, 100% { transform: translateX(640px); opacity: 0; }
+      0%, 77.571%   { transform: translateX(0); opacity: 0; }
+      77.619%        { transform: translateX(0); opacity: .9; animation-timing-function: ease-in-out; }
+      81.905%        { transform: translateX(640px); opacity: .9; }
+      81.952%, 100% { transform: translateX(640px); opacity: 0; }
     }
     @keyframes rise { from { transform: translateY(90px); opacity: 0; } }
     @keyframes uncover  { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(0); opacity: 1; } }
@@ -115,46 +117,57 @@
 
     /* Erase the name, type it again, then enter. */
     @keyframes retype-cover {
-      0%, 58.633%   { transform: scaleX(0); opacity: 0; }
-      58.667%        { transform: scaleX(0); opacity: 1; animation-timing-function: steps(10); }
-      60.333%, 61.333% { transform: scaleX(1); opacity: 1; animation-timing-function: steps(10); }
-      64.333%        { transform: scaleX(0); opacity: 1; }
-      64.367%, 100% { transform: scaleX(0); opacity: 0; }
+      0%, 83.762%   { transform: scaleX(0); opacity: 0; }
+      83.81%        { transform: scaleX(0); opacity: 1; animation-timing-function: steps(10); }
+      86.19%, 87.619% { transform: scaleX(1); opacity: 1; animation-timing-function: steps(10); }
+      91.905%        { transform: scaleX(0); opacity: 1; }
+      91.952%, 100% { transform: scaleX(0); opacity: 0; }
     }
     @keyframes retype-caret {
-      0%, 58.667%    { transform: none; animation-timing-function: steps(10); }
-      60.333%, 61.333% { transform: translateX(-432px); animation-timing-function: steps(10); }
-      64.333%, 100%  { transform: none; }
+      0%, 83.81%    { transform: none; animation-timing-function: steps(10); }
+      86.19%, 87.619% { transform: translateX(-432px); animation-timing-function: steps(10); }
+      91.905%, 100%  { transform: none; }
     }
     @keyframes badge-idle {
-      0%, 57.667%    { transform: none; opacity: 1; }
-      58.333%, 65% { transform: scale(.6); opacity: 0; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
-      66.333%, 100%  { transform: none; opacity: 1; }
+      0%, 82.381%    { transform: none; opacity: 1; }
+      83.333%, 92.857% { transform: scale(.6); opacity: 0; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+      94.762%, 100%  { transform: none; opacity: 1; }
     }
-    @keyframes bump-idle { 0%, 65%, 66.667%, 100% { transform: none; } 65.5% { transform: scale(1.08); } 66.167% { transform: scale(.98); } }
-    @keyframes react  { 0%, 65%, 71.333%, 100% { opacity: 0; } 66%, 69% { opacity: 1; } }
-    @keyframes ripple { 0%, 65.333%, 69%, 100% { fill: #000; } 66.5%, 67.167% { fill: var(--accent); } }
+    @keyframes bump-idle { 0%, 92.857%, 95.238%, 100% { transform: none; } 93.571% { transform: scale(1.08); } 94.524% { transform: scale(.98); } }
+    @keyframes react  { 0%, 92.857%, 99.524%, 100% { opacity: 0; } 94.286%, 97.143% { opacity: 1; } }
+    @keyframes ripple { 0%, 93.333%, 98.571%, 100% { fill: #000; } 95%, 95.952% { fill: var(--accent); } }
 
-    /* Form: a value appears at its own delay and stays until the loop ends. */
-    @keyframes value { 0% { opacity: 0; } .01%, 60% { opacity: 1; } 60.333%, 100% { opacity: 0; } }
-    @keyframes blank { 0% { opacity: 1; } .01%, 60% { opacity: 0; } 60.333%, 100% { opacity: 1; } }
-    @keyframes click { 0% { transform: scale(.3); opacity: .8; } 1.667%, 100% { transform: scale(1.6); opacity: 0; } }
+    /* The npm page closes before the name is erased and returns after the check mark. */
+    @keyframes window-idle {
+      0%, 81.429%    { transform: none; opacity: 1; }
+      83.333%        { transform: none; opacity: 0; }
+      83.381%, 95.238%  { transform: translateY(90px); opacity: 0; animation-timing-function: cubic-bezier(.2,1.2,.4,1); }
+      98.095%, 100%  { transform: none; opacity: 1; }
+    }
+    @keyframes click { 0% { transform: scale(.3); opacity: .8; } 2.381%, 100% { transform: scale(1.6); opacity: 0; } }
     @keyframes pointer {
       0% { transform: translate(1400px, 700px); opacity: 0; }
-      1% { transform: translate(1400px, 700px); opacity: 1; animation-timing-function: ease-in-out; }
-      3.333%, 6.667% { transform: translate(1000px, 279px); opacity: 1; animation-timing-function: ease-in-out; }
-      8.333%, 13.333% { transform: translate(340px, 555px); opacity: 1; animation-timing-function: ease-in-out; }
-      14.667%, 20.333% { transform: translate(1000px, 555px); opacity: 1; animation-timing-function: ease-in-out; }
-      21.667%, 25.667% { transform: translate(500px, 693px); opacity: 1; animation-timing-function: ease-in-out; }
-      27.333%, 29.667% { transform: translate(88px, 972px); opacity: 1; animation-timing-function: ease-in-out; }
-      31.333%, 36.667% { transform: translate(260px, 1108px); opacity: 1; animation-timing-function: ease-in-out; }
-      38%, 100% { transform: translate(260px, 1108px); opacity: 0; }
+      1.429% { transform: translate(1400px, 700px); opacity: 1; animation-timing-function: ease-in-out; }
+      4.762%, 9.524% { transform: translate(1000px, 279px); opacity: 1; animation-timing-function: ease-in-out; }
+      11.905%, 19.048% { transform: translate(340px, 555px); opacity: 1; animation-timing-function: ease-in-out; }
+      20.952%, 29.048% { transform: translate(1000px, 555px); opacity: 1; animation-timing-function: ease-in-out; }
+      30.952%, 36.667% { transform: translate(500px, 693px); opacity: 1; animation-timing-function: ease-in-out; }
+      39.048%, 42.381% { transform: translate(88px, 972px); opacity: 1; animation-timing-function: ease-in-out; }
+      44.762%, 52.381% { transform: translate(260px, 1108px); opacity: 1; animation-timing-function: ease-in-out; }
+      54.286%, 100% { transform: translate(260px, 1108px); opacity: 0; }
     }
-    @keyframes focus-publisher { 0%, 3.667%, 6.667%, 100% { opacity: 0; } 3.833%, 6.5% { opacity: 1; } }
-    @keyframes focus-owner { 0%, 8.667%, 13.333%, 100% { opacity: 0; } 8.833%, 13.167% { opacity: 1; } }
-    @keyframes focus-repository { 0%, 15%, 20.333%, 100% { opacity: 0; } 15.167%, 20.167% { opacity: 1; } }
-    @keyframes focus-workflow { 0%, 22%, 25.667%, 100% { opacity: 0; } 22.167%, 25.5% { opacity: 1; } }
-    @keyframes focus-submit { 0%, 31.667%, 36.667%, 100% { opacity: 0; } 31.833%, 36.5% { opacity: 1; } }
+    @keyframes unselected { 0% { opacity: 1; } .01%, 77.143% { opacity: 0; } 77.19%, 100% { opacity: 1; } }
+    @keyframes selected { 0% { opacity: 0; } .01%, 77.143% { opacity: 1; } 77.19%, 100% { opacity: 0; } }
+    @keyframes focus-publisher { 0%, 5.238%, 9.524%, 100% { opacity: 0; } 5.476%, 9.286% { opacity: 1; } }
+    @keyframes owner { 0% { opacity: 0; } .01%, 70.476% { opacity: 1; } 70.524%, 100% { opacity: 0; } }
+    @keyframes focus-owner { 0%, 12.381%, 19.048%, 100% { opacity: 0; } 12.619%, 18.81% { opacity: 1; } }
+    @keyframes repository { 0% { opacity: 0; } .01%, 61.429% { opacity: 1; } 61.476%, 100% { opacity: 0; } }
+    @keyframes focus-repository { 0%, 21.429%, 29.048%, 100% { opacity: 0; } 21.667%, 28.81% { opacity: 1; } }
+    @keyframes workflow { 0% { opacity: 0; } .01%, 51.429% { opacity: 1; } 51.476%, 100% { opacity: 0; } }
+    @keyframes focus-workflow { 0%, 31.429%, 36.667%, 100% { opacity: 0; } 31.667%, 36.429% { opacity: 1; } }
+    @keyframes allowed { 0% { opacity: 0; } .01%, 44.286% { opacity: 1; } 44.333%, 100% { opacity: 0; } }
+    @keyframes focus-submit { 0%, 45.238%, 52.381%, 100% { opacity: 0; } 45.476%, 52.143% { opacity: 1; } }
+    @keyframes ready { 0% { opacity: 0; } .01%, 36.667% { opacity: 1; } 36.714%, 100% { opacity: 0; } }
   </style>
 
   <defs>
@@ -312,7 +325,7 @@
       <g class="done" transform="translate(1532 1031) scale(0.0432)"><use href="#mono-72"/><use href="#mono-65" x="600"/><use href="#mono-73" x="1200"/><use href="#mono-65" x="1800"/><use href="#mono-72" x="2400"/><use href="#mono-76" x="3000"/><use href="#mono-65" x="3600"/><use href="#mono-64" x="4200"/></g>
     </g>
   </g>
-  <g class="window" aria-hidden="true"><g transform="translate(32 1150)">
+  <g class="window" aria-hidden="true"><g class="window-idle"><g transform="translate(32 1150)">
     <rect class="page" width="1770" height="1190" rx="36"/>
     <path class="chrome" d="M0 96V36A36 36 0 0 1 36 0H1734A36 36 0 0 1 1770 36V96Z"/>
     <circle cx="52" cy="48" r="13" fill="#ff5f57"/><circle cx="94" cy="48" r="13" fill="#febc2e"/><circle cx="136" cy="48" r="13" fill="#28c840"/>
@@ -323,43 +336,43 @@
 
     <g class="text" transform="translate(70 230) scale(0.038)"><use href="#bold-50"/><use href="#bold-75" x="582"/><use href="#bold-62" x="1138"/><use href="#bold-6c" x="1701"/><use href="#bold-69" x="1972"/><use href="#bold-73" x="2234"/><use href="#bold-68" x="2665"/><use href="#bold-65" x="3223"/><use href="#bold-72" x="3730"/><use href="#bold-2a" x="4103"/></g>
     <rect class="field" x="70" y="246" width="1630" height="70" rx="8"/>
-    <g style="--at:1.4s" class="muted empty" transform="translate(92 293) scale(0.038)"><use href="#sans-53"/><use href="#sans-65" x="534"/><use href="#sans-6c" x="1030"/><use href="#sans-65" x="1285"/><use href="#sans-63" x="1781"/><use href="#sans-74" x="2237"/><use href="#sans-61" x="2775"/><use href="#sans-70" x="3479"/><use href="#sans-75" x="4034"/><use href="#sans-62" x="4578"/><use href="#sans-6c" x="5131"/><use href="#sans-69" x="5386"/><use href="#sans-73" x="5632"/><use href="#sans-68" x="6051"/><use href="#sans-65" x="6595"/><use href="#sans-72" x="7091"/></g>
-    <g class="value" style="--at:1.4s"><path class="text" transform="translate(90 260) scale(2.6)" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/><g class="text" transform="translate(150 293) scale(0.038)"><use href="#sans-47"/><use href="#sans-69" x="617"/><use href="#sans-74" x="863"/><use href="#sans-48" x="1201"/><use href="#sans-75" x="1853"/><use href="#sans-62" x="2397"/><use href="#sans-41" x="3150"/><use href="#sans-63" x="3693"/><use href="#sans-74" x="4149"/><use href="#sans-69" x="4487"/><use href="#sans-6f" x="4733"/><use href="#sans-6e" x="5275"/><use href="#sans-73" x="5822"/></g></g>
+    <g style="--at:1.4s;animation-name:unselected" class="muted empty" transform="translate(92 293) scale(0.038)"><use href="#sans-53"/><use href="#sans-65" x="534"/><use href="#sans-6c" x="1030"/><use href="#sans-65" x="1285"/><use href="#sans-63" x="1781"/><use href="#sans-74" x="2237"/><use href="#sans-61" x="2775"/><use href="#sans-70" x="3479"/><use href="#sans-75" x="4034"/><use href="#sans-62" x="4578"/><use href="#sans-6c" x="5131"/><use href="#sans-69" x="5386"/><use href="#sans-73" x="5632"/><use href="#sans-68" x="6051"/><use href="#sans-65" x="6595"/><use href="#sans-72" x="7091"/></g>
+    <g class="value" style="--at:1.4s;animation-name:selected"><path class="text" transform="translate(90 260) scale(2.6)" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/><g class="text" transform="translate(150 293) scale(0.038)"><use href="#sans-47"/><use href="#sans-69" x="617"/><use href="#sans-74" x="863"/><use href="#sans-48" x="1201"/><use href="#sans-75" x="1853"/><use href="#sans-62" x="2397"/><use href="#sans-41" x="3150"/><use href="#sans-63" x="3693"/><use href="#sans-74" x="4149"/><use href="#sans-69" x="4487"/><use href="#sans-6f" x="4733"/><use href="#sans-6e" x="5275"/><use href="#sans-73" x="5822"/></g></g>
     <path fill="none" stroke="#a0a0a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M1650 276l11 11 11-11"/>
-    <rect class="focus" style="animation:focus-publisher var(--idle) var(--idle-start) infinite" x="70" y="246" width="1630" height="70" rx="8"/>
+    <rect class="focus" style="animation-name:focus-publisher" x="70" y="246" width="1630" height="70" rx="8"/>
 
     <g class="text" transform="translate(70 368) scale(0.038)"><use href="#bold-4c"/><use href="#bold-61" x="502"/><use href="#bold-62" x="1018"/><use href="#bold-65" x="1581"/><use href="#bold-6c" x="2088"/></g><g class="hint" transform="translate(181.6 368) scale(0.033)"><use href="#sans-6f"/><use href="#sans-70" x="542"/><use href="#sans-74" x="1097"/><use href="#sans-69" x="1435"/><use href="#sans-6f" x="1681"/><use href="#sans-6e" x="2223"/><use href="#sans-61" x="2770"/><use href="#sans-6c" x="3274"/><use href="#sans-2c" x="3529"/><use href="#sans-6c" x="3978"/><use href="#sans-65" x="4233"/><use href="#sans-61" x="4729"/><use href="#sans-76" x="5233"/><use href="#sans-65" x="5700"/><use href="#sans-65" x="6396"/><use href="#sans-6d" x="6892"/><use href="#sans-70" x="7721"/><use href="#sans-74" x="8276"/><use href="#sans-79" x="8614"/></g>
     <rect class="field" x="70" y="384" width="1630" height="70" rx="8"/>
 
     <g class="text" transform="translate(70 506) scale(0.038)"><use href="#bold-4f"/><use href="#bold-72" x="674"/><use href="#bold-67" x="1047"/><use href="#bold-61" x="1567"/><use href="#bold-6e" x="2083"/><use href="#bold-69" x="2643"/><use href="#bold-7a" x="2905"/><use href="#bold-61" x="3348"/><use href="#bold-74" x="3864"/><use href="#bold-69" x="4225"/><use href="#bold-6f" x="4487"/><use href="#bold-6e" x="5036"/><use href="#bold-6f" x="5796"/><use href="#bold-72" x="6345"/><use href="#bold-75" x="6918"/><use href="#bold-73" x="7474"/><use href="#bold-65" x="7905"/><use href="#bold-72" x="8412"/><use href="#bold-2a" x="8785"/></g>
     <rect class="field" x="70" y="522" width="540" height="70" rx="8"/>
-    <g class="text" transform="translate(92 569) scale(0.038)"><use href="#sans-79" class="value" style="--at:2.8s"/><use href="#sans-6f" x="467" class="value" style="--at:2.862s"/><use href="#sans-75" x="1009" class="value" style="--at:2.925s"/><use href="#sans-72" x="1553" class="value" style="--at:2.987s"/><use href="#sans-2d" x="1900" class="value" style="--at:3.05s"/><use href="#sans-67" x="2211" class="value" style="--at:3.112s"/><use href="#sans-69" x="2715" class="value" style="--at:3.175s"/><use href="#sans-74" x="2961" class="value" style="--at:3.237s"/><use href="#sans-68" x="3299" class="value" style="--at:3.3s"/><use href="#sans-75" x="3843" class="value" style="--at:3.362s"/><use href="#sans-62" x="4387" class="value" style="--at:3.425s"/><use href="#sans-2d" x="4940" class="value" style="--at:3.487s"/><use href="#sans-75" x="5251" class="value" style="--at:3.55s"/><use href="#sans-73" x="5795" class="value" style="--at:3.612s"/><use href="#sans-65" x="6214" class="value" style="--at:3.675s"/><use href="#sans-72" x="6710" class="value" style="--at:3.737s"/></g>
-    <rect class="focus" style="animation:focus-owner var(--idle) var(--idle-start) infinite" x="70" y="522" width="540" height="70" rx="8"/>
+    <g class="text" transform="translate(92 569) scale(0.038)"><use href="#sans-79" class="value" style="--at:2.8s;animation-name:owner"/><use href="#sans-6f" x="467" class="value" style="--at:2.862s;animation-name:owner"/><use href="#sans-75" x="1009" class="value" style="--at:2.925s;animation-name:owner"/><use href="#sans-72" x="1553" class="value" style="--at:2.987s;animation-name:owner"/><use href="#sans-2d" x="1900" class="value" style="--at:3.05s;animation-name:owner"/><use href="#sans-67" x="2211" class="value" style="--at:3.112s;animation-name:owner"/><use href="#sans-69" x="2715" class="value" style="--at:3.175s;animation-name:owner"/><use href="#sans-74" x="2961" class="value" style="--at:3.237s;animation-name:owner"/><use href="#sans-68" x="3299" class="value" style="--at:3.3s;animation-name:owner"/><use href="#sans-75" x="3843" class="value" style="--at:3.362s;animation-name:owner"/><use href="#sans-62" x="4387" class="value" style="--at:3.425s;animation-name:owner"/><use href="#sans-2d" x="4940" class="value" style="--at:3.487s;animation-name:owner"/><use href="#sans-75" x="5251" class="value" style="--at:3.55s;animation-name:owner"/><use href="#sans-73" x="5795" class="value" style="--at:3.612s;animation-name:owner"/><use href="#sans-65" x="6214" class="value" style="--at:3.675s;animation-name:owner"/><use href="#sans-72" x="6710" class="value" style="--at:3.737s;animation-name:owner"/></g>
+    <rect class="focus" style="animation-name:focus-owner" x="70" y="522" width="540" height="70" rx="8"/>
     <path stroke="#e6e6e6" stroke-width="4" stroke-linecap="round" d="M632 578l16-42"/>
     <g class="text" transform="translate(670 506) scale(0.038)"><use href="#bold-52"/><use href="#bold-65" x="592"/><use href="#bold-70" x="1099"/><use href="#bold-6f" x="1663"/><use href="#bold-73" x="2212"/><use href="#bold-69" x="2643"/><use href="#bold-74" x="2905"/><use href="#bold-6f" x="3266"/><use href="#bold-72" x="3815"/><use href="#bold-79" x="4188"/><use href="#bold-2a" x="4683"/></g><g class="hint" transform="translate(886.6 506) scale(0.033)"><use href="#sans-79"/><use href="#sans-6f" x="467"/><use href="#sans-75" x="1009"/><use href="#sans-72" x="1553"/><use href="#sans-47" x="2100"/><use href="#sans-69" x="2717"/><use href="#sans-74" x="2963"/><use href="#sans-48" x="3301"/><use href="#sans-75" x="3953"/><use href="#sans-62" x="4497"/><use href="#sans-72" x="5250"/><use href="#sans-65" x="5597"/><use href="#sans-70" x="6093"/><use href="#sans-6f" x="6648"/><use href="#sans-73" x="7190"/><use href="#sans-69" x="7609"/><use href="#sans-74" x="7855"/><use href="#sans-6f" x="8193"/><use href="#sans-72" x="8735"/><use href="#sans-79" x="9082"/></g>
     <rect class="field" x="670" y="522" width="1030" height="70" rx="8"/>
-    <g class="text" transform="translate(692 569) scale(0.038)"><use href="#sans-68" class="value" style="--at:4.7s"/><use href="#sans-65" x="544" class="value" style="--at:4.78s"/><use href="#sans-69" x="1040" class="value" style="--at:4.86s"/><use href="#sans-73" x="1286" class="value" style="--at:4.94s"/><use href="#sans-65" x="1705" class="value" style="--at:5.02s"/><use href="#sans-6e" x="2201" class="value" style="--at:5.1s"/><use href="#sans-62" x="2748" class="value" style="--at:5.18s"/><use href="#sans-65" x="3301" class="value" style="--at:5.26s"/><use href="#sans-72" x="3797" class="value" style="--at:5.34s"/><use href="#sans-67" x="4144" class="value" style="--at:5.42s"/></g>
-    <rect class="focus" style="animation:focus-repository var(--idle) var(--idle-start) infinite" x="670" y="522" width="1030" height="70" rx="8"/>
+    <g class="text" transform="translate(692 569) scale(0.038)"><use href="#sans-68" class="value" style="--at:4.7s;animation-name:repository"/><use href="#sans-65" x="544" class="value" style="--at:4.78s;animation-name:repository"/><use href="#sans-69" x="1040" class="value" style="--at:4.86s;animation-name:repository"/><use href="#sans-73" x="1286" class="value" style="--at:4.94s;animation-name:repository"/><use href="#sans-65" x="1705" class="value" style="--at:5.02s;animation-name:repository"/><use href="#sans-6e" x="2201" class="value" style="--at:5.1s;animation-name:repository"/><use href="#sans-62" x="2748" class="value" style="--at:5.18s;animation-name:repository"/><use href="#sans-65" x="3301" class="value" style="--at:5.26s;animation-name:repository"/><use href="#sans-72" x="3797" class="value" style="--at:5.34s;animation-name:repository"/><use href="#sans-67" x="4144" class="value" style="--at:5.42s;animation-name:repository"/></g>
+    <rect class="focus" style="animation-name:focus-repository" x="670" y="522" width="1030" height="70" rx="8"/>
 
     <g class="text" transform="translate(70 644) scale(0.038)"><use href="#bold-57"/><use href="#bold-6f" x="800"/><use href="#bold-72" x="1349"/><use href="#bold-6b" x="1722"/><use href="#bold-66" x="2244"/><use href="#bold-6c" x="2561"/><use href="#bold-6f" x="2832"/><use href="#bold-77" x="3381"/><use href="#bold-66" x="4329"/><use href="#bold-69" x="4646"/><use href="#bold-6c" x="4908"/><use href="#bold-65" x="5179"/><use href="#bold-6e" x="5686"/><use href="#bold-61" x="6246"/><use href="#bold-6d" x="6762"/><use href="#bold-65" x="7605"/><use href="#bold-2a" x="8112"/></g><g class="hint" transform="translate(416.9 644) scale(0.033)"><use href="#sans-6d"/><use href="#sans-75" x="829"/><use href="#sans-73" x="1373"/><use href="#sans-74" x="1792"/><use href="#sans-65" x="2330"/><use href="#sans-78" x="2826"/><use href="#sans-69" x="3272"/><use href="#sans-73" x="3518"/><use href="#sans-74" x="3937"/><use href="#sans-69" x="4475"/><use href="#sans-6e" x="4721"/><use href="#sans-2e" x="5468"/><use href="#sans-67" x="5717"/><use href="#sans-69" x="6221"/><use href="#sans-74" x="6467"/><use href="#sans-68" x="6805"/><use href="#sans-75" x="7349"/><use href="#sans-62" x="7893"/><use href="#sans-2f" x="8446"/><use href="#sans-77" x="8796"/><use href="#sans-6f" x="9515"/><use href="#sans-72" x="10057"/><use href="#sans-6b" x="10404"/><use href="#sans-66" x="10899"/><use href="#sans-6c" x="11191"/><use href="#sans-6f" x="11446"/><use href="#sans-77" x="11988"/><use href="#sans-73" x="12707"/><use href="#sans-2f" x="13126"/></g>
     <rect class="field" x="70" y="660" width="900" height="70" rx="8"/>
-    <g class="text" transform="translate(92 707) scale(0.038)"><use href="#sans-70" class="value" style="--at:6.8s"/><use href="#sans-75" x="555" class="value" style="--at:6.864s"/><use href="#sans-62" x="1099" class="value" style="--at:6.927s"/><use href="#sans-6c" x="1652" class="value" style="--at:6.991s"/><use href="#sans-69" x="1907" class="value" style="--at:7.055s"/><use href="#sans-73" x="2153" class="value" style="--at:7.118s"/><use href="#sans-68" x="2572" class="value" style="--at:7.182s"/><use href="#sans-2e" x="3116" class="value" style="--at:7.245s"/><use href="#sans-79" x="3365" class="value" style="--at:7.309s"/><use href="#sans-6d" x="3832" class="value" style="--at:7.373s"/><use href="#sans-6c" x="4661" class="value" style="--at:7.436s"/></g>
-    <rect class="focus" style="animation:focus-workflow var(--idle) var(--idle-start) infinite" x="70" y="660" width="900" height="70" rx="8"/>
+    <g class="text" transform="translate(92 707) scale(0.038)"><use href="#sans-70" class="value" style="--at:6.8s;animation-name:workflow"/><use href="#sans-75" x="555" class="value" style="--at:6.864s;animation-name:workflow"/><use href="#sans-62" x="1099" class="value" style="--at:6.927s;animation-name:workflow"/><use href="#sans-6c" x="1652" class="value" style="--at:6.991s;animation-name:workflow"/><use href="#sans-69" x="1907" class="value" style="--at:7.055s;animation-name:workflow"/><use href="#sans-73" x="2153" class="value" style="--at:7.118s;animation-name:workflow"/><use href="#sans-68" x="2572" class="value" style="--at:7.182s;animation-name:workflow"/><use href="#sans-2e" x="3116" class="value" style="--at:7.245s;animation-name:workflow"/><use href="#sans-79" x="3365" class="value" style="--at:7.309s;animation-name:workflow"/><use href="#sans-6d" x="3832" class="value" style="--at:7.373s;animation-name:workflow"/><use href="#sans-6c" x="4661" class="value" style="--at:7.436s;animation-name:workflow"/></g>
+    <rect class="focus" style="animation-name:focus-workflow" x="70" y="660" width="900" height="70" rx="8"/>
 
     <g class="text" transform="translate(70 782) scale(0.038)"><use href="#bold-45"/><use href="#bold-6e" x="538"/><use href="#bold-76" x="1098"/><use href="#bold-69" x="1593"/><use href="#bold-72" x="1855"/><use href="#bold-6f" x="2228"/><use href="#bold-6e" x="2777"/><use href="#bold-6d" x="3337"/><use href="#bold-65" x="4180"/><use href="#bold-6e" x="4687"/><use href="#bold-74" x="5247"/><use href="#bold-6e" x="5808"/><use href="#bold-61" x="6368"/><use href="#bold-6d" x="6884"/><use href="#bold-65" x="7727"/></g><g class="hint" transform="translate(404.9 782) scale(0.033)"><use href="#sans-6f"/><use href="#sans-70" x="542"/><use href="#sans-74" x="1097"/><use href="#sans-69" x="1435"/><use href="#sans-6f" x="1681"/><use href="#sans-6e" x="2223"/><use href="#sans-61" x="2770"/><use href="#sans-6c" x="3274"/><use href="#sans-2c" x="3529"/><use href="#sans-6c" x="3978"/><use href="#sans-65" x="4233"/><use href="#sans-61" x="4729"/><use href="#sans-76" x="5233"/><use href="#sans-65" x="5700"/><use href="#sans-65" x="6396"/><use href="#sans-6d" x="6892"/><use href="#sans-70" x="7721"/><use href="#sans-74" x="8276"/><use href="#sans-79" x="8614"/></g>
     <rect class="field" x="70" y="798" width="1630" height="70" rx="8"/>
 
     <g class="text" transform="translate(70 930) scale(0.038)"><use href="#bold-41"/><use href="#bold-6c" x="558"/><use href="#bold-6c" x="829"/><use href="#bold-6f" x="1100"/><use href="#bold-77" x="1649"/><use href="#bold-65" x="2397"/><use href="#bold-64" x="2904"/><use href="#bold-61" x="3668"/><use href="#bold-63" x="4184"/><use href="#bold-74" x="4646"/><use href="#bold-69" x="5007"/><use href="#bold-6f" x="5269"/><use href="#bold-6e" x="5818"/><use href="#bold-73" x="6378"/></g>
     <rect class="field" x="70" y="954" width="36" height="36" rx="6"/>
-    <g class="value" style="--at:8.3s"><rect x="70" y="954" width="36" height="36" rx="6" fill="#4ade80"/><path fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M78 973l8 8 14-17"/></g>
+    <g class="value" style="--at:8.3s;animation-name:allowed"><rect x="70" y="954" width="36" height="36" rx="6" fill="#4ade80"/><path fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M78 973l8 8 14-17"/></g>
     <g class="text" transform="translate(124 985) scale(0.038)"><use href="#sans-41"/><use href="#sans-6c" x="543"/><use href="#sans-6c" x="798"/><use href="#sans-6f" x="1053"/><use href="#sans-77" x="1595"/></g><g class="text" transform="translate(224 985) scale(0.034)"><use href="#mono-6e"/><use href="#mono-70" x="600"/><use href="#mono-6d" x="1200"/><use href="#mono-70" x="2400"/><use href="#mono-75" x="3000"/><use href="#mono-62" x="3600"/><use href="#mono-6c" x="4200"/><use href="#mono-69" x="4800"/><use href="#mono-73" x="5400"/><use href="#mono-68" x="6000"/></g>
     <rect class="field" x="70" y="1008" width="36" height="36" rx="6"/>
     <g class="text" transform="translate(124 1039) scale(0.038)"><use href="#sans-41"/><use href="#sans-6c" x="543"/><use href="#sans-6c" x="798"/><use href="#sans-6f" x="1053"/><use href="#sans-77" x="1595"/></g><g class="text" transform="translate(224 1039) scale(0.034)"><use href="#mono-6e"/><use href="#mono-70" x="600"/><use href="#mono-6d" x="1200"/><use href="#mono-64" x="2400"/><use href="#mono-69" x="3000"/><use href="#mono-73" x="3600"/><use href="#mono-74" x="4200"/><use href="#mono-2d" x="4800"/><use href="#mono-74" x="5400"/><use href="#mono-61" x="6000"/><use href="#mono-67" x="6600"/></g>
 
     <rect class="field" x="70" y="1076" width="360" height="70" rx="8"/>
     <g class="text" transform="translate(104 1123) scale(0.038)"><use href="#sans-53"/><use href="#sans-65" x="534"/><use href="#sans-74" x="1030"/><use href="#sans-75" x="1568"/><use href="#sans-70" x="2112"/><use href="#sans-63" x="2867"/><use href="#sans-6f" x="3323"/><use href="#sans-6e" x="3865"/><use href="#sans-6e" x="4412"/><use href="#sans-65" x="4959"/><use href="#sans-63" x="5455"/><use href="#sans-74" x="5911"/><use href="#sans-69" x="6249"/><use href="#sans-6f" x="6495"/><use href="#sans-6e" x="7037"/></g>
-    <rect class="focus" style="animation:focus-submit var(--idle) var(--idle-start) infinite" x="70" y="1076" width="360" height="70" rx="8"/>
-    <g class="value" style="--at:9.9s"><rect x="460" y="1076" width="430" height="70" rx="35" fill="#1f8a4c"/><path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M490 1113l11 11 20-24"/><g class="text" transform="translate(540 1123) scale(0.038)"><use href="#sans-52"/><use href="#sans-65" x="569"/><use href="#sans-61" x="1065"/><use href="#sans-64" x="1569"/><use href="#sans-79" x="2124"/><use href="#sans-74" x="2791"/><use href="#sans-6f" x="3129"/><use href="#sans-70" x="3871"/><use href="#sans-75" x="4426"/><use href="#sans-62" x="4970"/><use href="#sans-6c" x="5523"/><use href="#sans-69" x="5778"/><use href="#sans-73" x="6024"/><use href="#sans-68" x="6443"/></g></g>
+    <rect class="focus" style="animation-name:focus-submit" x="70" y="1076" width="360" height="70" rx="8"/>
+    <g class="value" style="--at:9.9s;animation-name:ready"><rect x="460" y="1076" width="430" height="70" rx="35" fill="#1f8a4c"/><path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M490 1113l11 11 20-24"/><g class="text" transform="translate(540 1123) scale(0.038)"><use href="#sans-52"/><use href="#sans-65" x="569"/><use href="#sans-61" x="1065"/><use href="#sans-64" x="1569"/><use href="#sans-79" x="2124"/><use href="#sans-74" x="2791"/><use href="#sans-6f" x="3129"/><use href="#sans-70" x="3871"/><use href="#sans-75" x="4426"/><use href="#sans-62" x="4970"/><use href="#sans-6c" x="5523"/><use href="#sans-69" x="5778"/><use href="#sans-73" x="6024"/><use href="#sans-68" x="6443"/></g></g>
 
     <circle class="click" style="--at:1.1s" cx="1000" cy="279" r="42"/>
     <circle class="click" style="--at:2.6s" cx="340" cy="555" r="42"/>
@@ -368,5 +381,5 @@
     <circle class="click" style="--at:8.3s" cx="88" cy="972" r="42"/>
     <circle class="click" style="--at:9.5s" cx="260" cy="1108" r="42"/>
     <g class="pointer"><path d="M0 0V46L11 36L19 54L28 50L20 33H35Z"/></g>
-  </g></g>
+  </g></g></g>
 </svg>

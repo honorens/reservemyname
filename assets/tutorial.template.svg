@@ -55,7 +55,7 @@
       .caret-intro  { animation: type-all 1.68s 3.9s steps({{cmdLength}}) backwards; }
 
       /* Idle loop: hat tip, lens glint, then the name is retyped and reserved.
-         The form below is filled in at the start of each loop. */
+         The npm page opens after the check mark and is filled in as the loop starts. */
       .hat-idle     { transform-origin: 640px 400px; animation: hat-tip var(--idle) var(--idle-start) infinite; }
       .glasses-idle { animation: glance var(--idle) var(--idle-start) infinite; }
       .goatee-idle  { transform-origin: 452px 742px; animation: smirk var(--idle) var(--idle-start) infinite; }
@@ -67,7 +67,9 @@
       .cover-name   { transform-origin: {{cmdEnd}}px 0; animation: retype-cover var(--idle) var(--idle-start) infinite; }
       .caret-idle   { animation: retype-caret var(--idle) var(--idle-start) infinite; }
       .caret        { animation: blink 1s 5.6s infinite; }
-      .window       { animation: rise .6s 3.4s cubic-bezier(.2,1.2,.4,1) backwards; }
+      .window       { animation: rise .6s 6.3s cubic-bezier(.2,1.2,.4,1) backwards; }
+      .window-idle  { animation: window-idle var(--idle) var(--idle-start) infinite; }
+      .focus        { animation: focus var(--idle) var(--idle-start) infinite; }
       .value        { animation: value var(--idle) calc(var(--idle-start) + var(--at)) infinite backwards; }
       .empty        { animation: blank var(--idle) calc(var(--idle-start) + var(--at)) infinite backwards; }
       .click        { transform-box: fill-box; transform-origin: 50% 50%; animation: click var(--idle) calc(var(--idle-start) + var(--at)) infinite; }
@@ -132,12 +134,16 @@
       @19.9, 100%  { transform: none; opacity: 1; }
     }
     @keyframes bump-idle { 0%, @19.5, @20, 100% { transform: none; } @19.65 { transform: scale(1.08); } @19.85 { transform: scale(.98); } }
-    @keyframes react  { 0%, @19.5, @21.4, 100% { opacity: 0; } @19.8, @20.7 { opacity: 1; } }
+    @keyframes react  { 0%, @19.5, @20.9, 100% { opacity: 0; } @19.8, @20.4 { opacity: 1; } }
     @keyframes ripple { 0%, @19.6, @20.7, 100% { fill: #000; } @19.95, @20.15 { fill: var(--accent); } }
 
-    /* Form: a value appears at its own delay and stays until the loop ends. */
-    @keyframes value { 0% { opacity: 0; } .01%, @18 { opacity: 1; } @18.1, 100% { opacity: 0; } }
-    @keyframes blank { 0% { opacity: 1; } .01%, @18 { opacity: 0; } @18.1, 100% { opacity: 1; } }
+    /* The npm page closes before the name is erased and returns after the check mark. */
+    @keyframes window-idle {
+      0%, @17.1    { transform: none; opacity: 1; }
+      @17.5        { transform: none; opacity: 0; }
+      @17.51, @20  { transform: translateY(90px); opacity: 0; animation-timing-function: cubic-bezier(.2,1.2,.4,1); }
+      @20.6, 100%  { transform: none; opacity: 1; }
+    }
     @keyframes click { 0% { transform: scale(.3); opacity: .8; } @0.5, 100% { transform: scale(1.6); opacity: 0; } }
 {{formKeyframes}}
   </style>
